@@ -177,21 +177,45 @@ namespace YgoMaster
     }
 
     /// <summary>
-    /// IDS_DECKEDIT.HOWTOGET_CATEGORY (off by 1?)
+    /// YgomGame.Card.LootSourceInfo.LootCategory
     /// </summary>
     enum HowToObtainCard
     {
         None = 0,
         Pack = 1,
-        Solo = 2,
-        Tournament = 3,// Assumed
-        Exhibition = 4,// Assumed
-        //Craft = 5,// Assumed removed
-        InitialDistributionStructure = 5,
-        SalesStructure = 6,
-        Mission = 7,// Assumed
-        DuelResult = 8,
-        BundleDeals = 9
+        OldSolo,
+        Tournament,
+        Exhibition,
+        FreeStruct,
+        PaidStruct,
+        OldMission,
+        DuelReward,
+        OldSet,
+        PackSelection,
+        PackSecret,
+        PackBonus,
+        Etc = 99,
+        Craft = 20,
+        GemShop,
+        Campaign,
+        CampaignStruct,
+        LoginBonus,
+        Solo,
+        SoloStruct,
+        Mission,
+        MissionStruct,
+        Set,
+        LimitedTimeSet,
+        Etc1 = 101,
+        Etc2,
+        Etc3,
+        Etc4,
+        Etc5,
+        Etc6,
+        Etc7,
+        Etc8,
+        Etc9,
+        Etc10
     }
 
     /// <summary>

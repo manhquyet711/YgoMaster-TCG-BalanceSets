@@ -446,7 +446,7 @@ namespace YgoMaster
                     {
                         { "price_id", price.Id },
                         { "item_category", 1 },
-                        { "item_id", 1 },
+                        { "item_id", price.ItemId },
                         { "button_type", (int)buttonType },
                         { "use_item_num", priceValue },
                         { "buy_count", 1 },
@@ -753,7 +753,7 @@ namespace YgoMaster
                 Utils.LogWarning("Failed to find pack odds for " + shopItem.Id);
                 return false;
             }
-            request.Player.Gems -= price.Price * price.GetAvailableBuyAmount(request.Player);
+            request.Player.AddItem(price.ItemId, -price.Price * price.GetAvailableBuyAmount(request.Player));
 
             Dictionary<int, int> standardPackCardRare = GetCardRarities(request.Player, Shop.StandardPack);
             Dictionary<int, int> packCardRare = GetCardRarities(request.Player, targetShopItem);
@@ -1329,7 +1329,7 @@ namespace YgoMaster
                 gacha["resultInfo"] = resultInfo;
             }
             WriteCards_have(request, cardIdsToUpdate);
-            WriteItem(request, (int)ItemID.Value.Gem);
+            WriteItem(request, price.ItemId);
             HashSet<int> shopIdsToUpdate = new HashSet<int>();
             if (packCount == shopExtraGuaranteePackCount && !Shop.DisableUltraRareGuarantee && !shopItem.DisableUltraRareGuarantee && !isBundle)
             {
@@ -1394,6 +1394,37 @@ namespace YgoMaster
                     WritePerPackRarities(request, GetCardRarities(request.Player, shopItem));
                 }
             }
+        }
+
+        /// <summary>
+        /// The "key cards" of a pack (shown on the card route list "How to obtain"). Officially these are the SR / UR cards of the pack.
+        /// </summary>
+        void Act_GachaGetKeyCards(GameServerWebRequest request)
+        {
+            int packId = Utils.GetValue<int>(request.ActParams, "gacha_id");
+            List<int> keyCards = new List<int>();
+            ShopItemInfo shopItem;
+            if (Shop.PacksByPackId.TryGetValue(packId, out shopItem))
+            {
+                foreach (KeyValuePair<int, int> card in GetCardRarities(request.Player, shopItem))
+                {
+                    if (card.Value >= (int)CardRarity.SuperRare)
+                    {
+                        keyCards.Add(card.Key);
+                    }
+                }
+                keyCards.Sort();
+            }
+            else
+            {
+                Utils.LogWarning("Failed to find pack " + packId + " for key cards");
+            }
+            request.Response["Gacha"] = new Dictionary<string, object>()
+            {
+                { "keycardList", new Dictionary<string, object>() {
+                    { packId.ToString(), keyCards }
+                }}
+            };
         }
 
         /// <summary>

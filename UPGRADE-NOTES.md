@@ -1,4 +1,21 @@
-# TCG campaign compatibility update
+# Master Duel 2.9.0 update (0.4.1)
+
+Target: Master Duel **2.9.0**, Unity **6000.3.18f1**. Source: pixeltris/YgoMaster v1.81, commit `9b6b7fa0`.
+
+- Merged the upstream v1.79 to v1.81 code changes (hooks, duel bindings, new server requests) and card data files.
+- Updated the `UnityPlayer.dll` addresses in `ClientSettings.json` and the `duel.dll` size (19822592) in `Settings.json`.
+- The duel room message format changed upstream, so every player and the host must use the same mod version.
+- Fixed a server crash on the first launch with no saved player: the deck folder watcher read the deck list while
+  the starter decks were being added. Requests and the watcher now share one lock.
+- Fixed a startup error in `CustomBackground` that also skipped the custom asset setup after it.
+- Upstream's new 2.9.0 cards, shop packs, solo chapters and ban lists are **not** merged, because they conflict with the
+  TCG campaign data. The card list stays at 13,997 entries.
+- The older installer scripts in `Tools` (`Install-Update.ps1`, `Install-Prototype.ps1`, `Upgrade-Balanced.ps1`) still
+  check for the 2.8.0 game. Use the release package instead.
+
+`ValidateBalancedIntegration` stops with a null reference in its own `Get()` helper. It did the same before this update.
+
+# TCG campaign compatibility update (2.8.0)
 
 Target: Master Duel **2.8.0**, Unity **6000.0.61f1**.
 

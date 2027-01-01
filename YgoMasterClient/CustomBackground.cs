@@ -263,8 +263,13 @@ namespace YgoMasterClient
         static List<IntPtr> GetBgObjs()
         {
             IL2Object instance = bgManagerClassInfo.GetField("instance").GetValue();
-            IntPtr rootBack = GameObject.FindGameObjectByName(bgManagerRoot.GetValue(instance.ptr).ptr, "RootBack");
-            return instance != null ? GameObject.GetChildren(rootBack) : new List<IntPtr>();
+            IL2Object root = instance != null ? bgManagerRoot.GetValue(instance.ptr) : null;
+            if (root == null)
+            {
+                return new List<IntPtr>();// Not created yet. The Initialize hook runs this again when it is.
+            }
+            IntPtr rootBack = GameObject.FindGameObjectByName(root.ptr, "RootBack");
+            return rootBack != IntPtr.Zero ? GameObject.GetChildren(rootBack) : new List<IntPtr>();
         }
 
         struct Color

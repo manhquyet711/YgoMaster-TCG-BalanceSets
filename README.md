@@ -3,11 +3,11 @@
 Offline **Yu-Gi-Oh! Master Duel** mod that adds **Balanced Characters**: classic anime characters
 duel each other with fixed, photographed old-school decks built to be roughly equal in strength.
 It is built on the [TCG Solo Campaign](https://github.com/vngudu/YgoMaster-TCG) and
-[YgoMaster](https://github.com/pixeltris/YgoMaster), updated for **Master Duel 2.8.0**.
+[YgoMaster](https://github.com/pixeltris/YgoMaster), updated for **Master Duel 2.9.0**.
 
 *Offline only. Progress is not shared with the live game.*
 
-> **Status: 0.4.0 prototype.** Five deck modes in SOLO > Stories, all loaded at once:
+> **Status: 0.4.1 prototype.** Five deck modes in SOLO > Stories, all loaded at once:
 > **Balanced Characters** (u/Rosehn's v2 lists), **Goat Era Duelists** (v3, AI-built, Goat-legal),
 > **Duel Royale** (Konami's 7 official decks), and **Goat Format Strategies** and **Edison Format Strategies**
 > (real tournament decks, tuned). All are tested CPU vs CPU with the real duel engine;
@@ -26,8 +26,8 @@ It is built on the [TCG Solo Campaign](https://github.com/vngudu/YgoMaster-TCG) 
 - **Join a server:** enter the host's address. It checks the server can be reached, then starts
   only the game, connected to it.
 
-Each player gets their own `MultiplayerToken` automatically. Everyone needs Master Duel 2.8.0 from
-Steam and this mod. The easiest way to connect is a private network app all players join
+Each player gets their own `MultiplayerToken` automatically. Everyone needs Master Duel 2.9.0 from
+Steam and mod version 0.4.1 (0.4.0 and 0.4.1 can't duel each other). The easiest way to connect is a private network app all players join
 (Tailscale, ZeroTier or Radmin VPN); otherwise forward ports 4989 and 4988 to the host. Progress of
 every player is stored on the host. In game: **DUEL > Duel Room (PvP)**. Stories modes stay
 player vs CPU. Keep it among friends: Master Duel is Konami's game. Details: [Docs/PvP.md](Docs/PvP.md).
@@ -140,12 +140,12 @@ The two Recommended cards show your current TCG era and Format Challenge. See
 - **TCG Solo Campaign** from the parent fork: about 300 shop packs with custom art, era progression and dialogue.
   The pack art is compressed per era (995 MB to about 230 MB; see
   [CHANGES.md](Docs/TCGCampaign/CHANGES.md#lighter-pack-art)), so the whole mod is about 285 MB.
-- **Master Duel 2.8.0 update**: hooks, IL2CPP and duel bindings moved to the YgoMaster v1.79 baseline,
+- **Master Duel 2.9.0 update**: hooks, IL2CPP and duel bindings moved to the YgoMaster v1.81 baseline,
   an extended card catalog (13,997 entries) and data fixes. See [UPGRADE-NOTES.md](UPGRADE-NOTES.md).
 
 ## Requirements
 
-- Yu-Gi-Oh! Master Duel **2.8.0** from Steam, fully downloaded (finish the in-game tutorial)
+- Yu-Gi-Oh! Master Duel **2.9.0** from Steam, fully downloaded (finish the in-game tutorial)
 - .NET Framework 4.8
 - To build: Visual Studio / MSBuild for .NET Framework 4.8, and Python 3.9+ for the content tools
 
@@ -180,7 +180,7 @@ Match results are written to `Data/BalancedCharacters/Logs/duels.jsonl`
 
 ```powershell
 .\Build-Balanced.ps1 -CompilePrototype   # Balanced Characters build + content, policy and server checks
-.\Build-Updated.cmd                      # TCG 2.8.0 build + campaign validation
+.\Build-Updated.cmd                      # TCG 2.9.0 build + campaign validation
 ```
 
 Main locations:

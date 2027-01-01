@@ -154,7 +154,11 @@ namespace YgoMaster
                         }
                         else
                         {
-                            Process(context);
+                            // The deck folder watcher runs on another thread and changes the same decks
+                            lock (localPlayerLocker)
+                            {
+                                Process(context);
+                            }
                         }
                     }
                     catch
@@ -351,6 +355,9 @@ namespace YgoMaster
                                         break;
                                     case "Gacha.get_probability":
                                         Act_GachaGetProbability(gameServerWebRequest);
+                                        break;
+                                    case "Gacha.get_key_cards":// v2.9.0
+                                        Act_GachaGetKeyCards(gameServerWebRequest);
                                         break;
                                     case "Craft.exchange_multi":
                                         Act_CraftExchangeMulti(gameServerWebRequest);

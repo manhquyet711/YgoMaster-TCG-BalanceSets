@@ -12,7 +12,7 @@ if ($LASTEXITCODE -ne 0) { throw 'C# build failed.' }
 if (-not (Test-Path -LiteralPath 'YgoMaster\YgoMasterLoader.dll')) {
     throw 'YgoMasterLoader.dll is missing. Restore the bundled official v1.79 loader or compile YgoMasterLoader.cpp using Visual C++.'
 }
-Write-Host 'Built client and server for Master Duel 2.8.0. Using the unchanged official v1.79 native loader.'
+Write-Host 'Built client and server for Master Duel 2.9.0. Using the official YgoMaster native loader.'
 if ($Validate) {
     $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
     & $csc '/nologo' '/out:Tools\ValidateCampaign.exe' 'Tools\ValidateCampaign.cs'
